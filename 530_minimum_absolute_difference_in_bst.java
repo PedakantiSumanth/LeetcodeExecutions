@@ -17,12 +17,11 @@ class Solution {
     public int getMinimumDifference(TreeNode root) {
         List<Integer>res = new ArrayList<>();
         inorder(root,res);
-        int j = 1;
         int min = Integer.MAX_VALUE;
-        for(int i=0;j<res.size();i++){
-            int w = res.get(j)-res.get(i);
+        for(int i=0;i<res.size()-1;i++){
+            int w = res.get(i+1)-res.get(i);
             min = Math.min(min,w);
-            j++;
+
         }
         return min;
     }
